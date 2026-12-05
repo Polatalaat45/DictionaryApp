@@ -90,7 +90,8 @@ let loadWithError (path: string) : Result<Dict, string> =
                             ) Map.empty
 
                         Ok result
- with
+
+    with
     | ex -> Error ex.Message
 
 let load (path: string) : Dict =
