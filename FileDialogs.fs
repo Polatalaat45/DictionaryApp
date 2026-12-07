@@ -1,9 +1,33 @@
+
 module FileDialogs
 
-// json filter, return a path only, None if cancelled
+open System.Windows.Forms
 
 let pickSavePath () : string option =
-    failwith "todo"
+
+    use dialog = new SaveFileDialog()
+
+    dialog.Filter <- "JSON files (*.json)|*.json"
+    dialog.Title <- "Save Dictionary"
+    dialog.DefaultExt <- "json"
+    dialog.AddExtension <- true
+    dialog.FileName <- "dictionary.json"
+
+    match dialog.ShowDialog() with
+    | DialogResult.OK -> Some dialog.FileName
+    | _ -> None
+
+
 
 let pickOpenPath () : string option =
-    failwith "todo"
+
+    use dialog = new OpenFileDialog()
+
+    dialog.Filter <- "JSON files (*.json)|*.json"
+    dialog.Title <- "Open Dictionary"
+    dialog.CheckFileExists <- true
+    dialog.Multiselect <- false
+
+    match dialog.ShowDialog() with
+    | DialogResult.OK -> Some dialog.FileName
+    | _ -> None
