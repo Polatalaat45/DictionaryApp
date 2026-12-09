@@ -9,7 +9,7 @@ let normalize (word: string) : string =
     if isNull word then "" else word.Trim().ToLower()
 
 let exists (word: string) (dict: Dict) : bool =
-    failwith "todo"
+    Map.containsKey (normalize word) dict
 
 let add (word: string) (definition: string) (dict: Dict) : Dict =
     failwith "todo"
