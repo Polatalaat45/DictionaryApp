@@ -23,4 +23,4 @@ let update (word: string) (definition: string) (dict: Dict) : Dict =
     else dict
 
 let delete (word: string) (dict: Dict) : Dict =
-    failwith "todo"
+    Map.remove (normalize word) dict
