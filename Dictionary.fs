@@ -17,8 +17,10 @@ let add (word: string) (definition: string) (dict: Dict) : Dict =
     if key = "" then dict
     else Map.add key definition dict
 
+// only if the word exists
 let update (word: string) (definition: string) (dict: Dict) : Dict =
-    failwith "todo"
+    if exists word dict then Map.add (normalize word) definition dict
+    else dict
 
 let delete (word: string) (dict: Dict) : Dict =
     failwith "todo"
