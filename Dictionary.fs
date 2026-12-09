@@ -6,7 +6,7 @@ let empty : Dict = Map.empty
 
 // trim + lowercase
 let normalize (word: string) : string =
-    failwith "todo"
+    if isNull word then "" else word.Trim().ToLower()
 
 let exists (word: string) (dict: Dict) : bool =
     failwith "todo"
