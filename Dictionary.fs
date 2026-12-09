@@ -11,8 +11,11 @@ let normalize (word: string) : string =
 let exists (word: string) (dict: Dict) : bool =
     Map.containsKey (normalize word) dict
 
+// ignore an empty word
 let add (word: string) (definition: string) (dict: Dict) : Dict =
-    failwith "todo"
+    let key = normalize word
+    if key = "" then dict
+    else Map.add key definition dict
 
 let update (word: string) (definition: string) (dict: Dict) : Dict =
     failwith "todo"
